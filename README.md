@@ -178,8 +178,23 @@ python3 message_gate/judge_eval.py --config /path/to/your/gate.json --models mis
 
 Each request is a few hundred tokens, so a run over ten models costs a few cents at most.
 
-Results from one setup in December 2026 (16 samples, zero data retention, US region, cheapest
-server first). Prices and servers change, so run it yourself:
+Results from one setup in December 2026 (zero data retention, US region, cheapest server first).
+Prices and servers change, so run it yourself.
+
+On the current 25 samples:
+
+| Model | Right | Time per answer | Cost per 1000 |
+|---|---|---|---|
+| deepseek/deepseek-v4.1-flash-1017 | 23 of 25 | 0.5 s | $0.022 |
+| mistralai/mistral-small-24b-instruct-2501 | 21 of 25 | 0.4 s | $0.020 |
+
+Both held the two "open call" samples, where a conversation builds up and someone then asks
+"can anyone restart it?" without naming the agent. That is how the judge's rules are written: it
+passes what is meant for the agent, not what the agent could help with (see Limits). Mistral also
+held a message addressed to both agents and a task handed over by the other agent without a name;
+in the gate the first of those never reaches the judge, because a rule passes it.
+
+On an earlier set of 16 samples (the current ones without the build-up cases), more models:
 
 | Model | Right | Time per answer | Cost per 1000 |
 |---|---|---|---|
@@ -192,9 +207,10 @@ server first). Prices and servers change, so run it yourself:
 
 The decision models were fast but passed too much: remarks to nobody and messages for other people.
 
-Sixteen samples is a small set. Add cases from your own room to `eval_cases.json`: `want` is
-`respond` or `hold`, `from` is `human` or `bot`, and `recent` lists earlier messages as `seen`
-(answered by the agent) or `held`. Use `{self}`, `{bot}`, `{human}` and `{human2}` for names.
+Twenty-five samples is a small set. Add cases from your own room to `eval_cases.json`: `want` is
+`respond` or `hold`, `from` is `human` or `bot`, `about` says what the case checks, and `recent`
+lists earlier messages, oldest first, as `seen` (answered by the agent) or `held`. Use `{self}`,
+`{bot}`, `{human}` and `{human2}` for names.
 
 ## What it logs
 
@@ -246,6 +262,9 @@ and against a server on the same machine), and the gate end to end through the h
   your privacy rules, or point `classifiers` at a model you host.
 - A wrongly held message is not lost; it arrives with the next one that passes. A mention always
   gets through.
+- The agent does not join in on its own. When people talk among themselves and then ask the room
+  ("can anyone restart it?"), the judge holds that, because nobody addressed the agent. The agent
+  gets the whole build-up, in order, as soon as someone names or mentions it.
 
 ## Uninstall
 

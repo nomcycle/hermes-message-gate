@@ -29,9 +29,9 @@ class FakePost:
         return reply
 
 
-def ask(post, judges=SETTINGS.judges):
-    panel = judge.Panel(judges, "pup", SETTINGS.other_member_names, post)
-    return str(panel.ask(["[a] hi"], "[b] pup?", False, True))
+def ask(post, judges=SETTINGS.judges, recent=("[alice] hi",), from_bot=False):
+    panel = judge.Panel(judges, "max", SETTINGS.other_member_names, post)
+    return str(panel.ask(recent, "[bob] max?", from_bot, True))
 
 
 class PanelTest(unittest.TestCase):
@@ -42,9 +42,19 @@ class PanelTest(unittest.TestCase):
         self.assertEqual(asked.model, "chat-model")
         self.assertEqual(body["provider"], {"zdr": True, "data_collection": "deny", "sort": "price"})
         self.assertEqual((body["temperature"], body["max_tokens"], body["response_format"]), (0, 200, {"type": "json_object"}))
-        self.assertIn("test1, B2EMO", body["messages"][0]["content"])
-        self.assertIn("[b] pup?", body["messages"][1]["content"])
-        self.assertIn("direct reply to a message of pup: yes", body["messages"][1]["content"])
+        self.assertIn("otto, Alice, Bob, maxine", body["messages"][0]["content"])
+        self.assertIn("[bob] max?", body["messages"][1]["content"])
+        self.assertIn("from a human; direct reply to a message of max: yes", body["messages"][1]["content"])
+
+    def test_the_judge_sees_the_earlier_messages_in_order_and_who_wrote_the_new_one(self):
+        post = FakePost(chat_reply('{"decision": "hold"}'))
+        ask(post, recent=("[alice] first (not shown to max)", "[bob] second (answered by max)"), from_bot=True)
+        question = post.sent[0][1]["messages"][1]["content"]
+        self.assertLess(question.index("[alice] first (not shown to max)"), question.index("[bob] second (answered by max)"))
+        self.assertLess(question.index("[bob] second"), question.index("NEW MESSAGE (from the other AI agent"))
+        post = FakePost(chat_reply('{"decision": "hold"}'))
+        ask(post, recent=())
+        self.assertIn("RECENT MESSAGES (oldest first):\n(none)", post.sent[0][1]["messages"][1]["content"])
 
     def test_a_failing_judge_falls_back_to_the_next(self):
         post = FakePost(TimeoutError(), {"answers": {"gate": {"type": "choice", "choice": "hold"}}})

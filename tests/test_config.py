@@ -18,12 +18,12 @@ def changed(**changes):
 
 class SettingsTest(unittest.TestCase):
     def test_values_are_read(self):
-        self.assertEqual((SETTINGS.name, SETTINGS.bot_rounds_cap, len(SETTINGS.judges)), ("pup", 3, 2))
+        self.assertEqual((SETTINGS.name, SETTINGS.bot_rounds_cap, len(SETTINGS.judges)), ("max", 3, 2))
 
     def test_judge_gets_shared_key_timeout_and_provider_rules(self):
         judge = SETTINGS.judges[0]
         self.assertEqual((judge.key_env, judge.timeout_seconds, judge.max_tokens, judge.json_mode),
-                         ("OPENROUTER_API_KEY", 8, 200, True))
+                         ("GATE_TEST_KEY", 8, 200, True))
         self.assertEqual(judge.extra_body, {"provider": RAW["classifier_provider"]})
 
     def test_local_judge_needs_no_key_and_no_provider(self):
@@ -49,7 +49,7 @@ class SettingsTest(unittest.TestCase):
             "kind must be one of": changed(classifiers=[{**RAW["classifiers"][0], "kind": "oracle"}]),
             "url must start with": changed(classifiers=[{**RAW["classifiers"][0], "url": "localhost:11434"}]),
             "classifiers[0]: unknown timeout": changed(classifiers=[{**RAW["classifiers"][0], "timeout": 5}]),
-            "self_id must be a Matrix ID": changed(self_id="pup"),
+            "self_id must be a Matrix ID": changed(self_id="max"),
         }
         for expected, raw in cases.items():
             with self.subTest(expected), self.assertRaises(config.SettingsError) as refused:

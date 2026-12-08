@@ -1,42 +1,41 @@
 {
-  "self_id": "@pup:home.test",
+  "self_id": "@max:home.example",
   "self_names": [
-    "pup"
+    "max"
   ],
   "rooms": [
-    "!gated:home.test"
+    "!room:home.example",
+    "!second:home.example"
   ],
   "humans": [
-    "@sean:home.test",
-    "@vaughn:far.test"
+    "@alice:home.example",
+    "@bob:far.example"
   ],
   "bots": [
-    "@b2emo:far.test"
+    "@otto:far.example"
   ],
   "other_member_names": [
-    "test1",
-    "B2EMO",
-    "Yeti",
-    "Vaughn",
-    "puppy",
-    "Sean"
+    "otto",
+    "Alice",
+    "Bob",
+    "maxine"
   ],
   "bot_rounds_cap": 3,
   "held_max_messages": 30,
   "held_max_chars": 6000,
-  "classifier_key_env": "OPENROUTER_API_KEY",
+  "classifier_key_env": "GATE_TEST_KEY",
   "classifier_timeout_seconds": 8,
   "classifier_max_tokens": 200,
   "classifiers": [
     {
       "kind": "chat",
       "model": "chat-model",
-      "url": "https://us.openrouter.ai/api/v1/chat/completions"
+      "url": "https://judge.example/api/v1/chat/completions"
     },
     {
       "kind": "decisions",
       "model": "decision-model",
-      "url": "https://us.openrouter.ai/api/alpha/decisions"
+      "url": "https://judge.example/api/alpha/decisions"
     }
   ],
   "classifier_provider": {

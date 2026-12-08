@@ -24,7 +24,7 @@ class Addressing:
                 or self.at_own_name.search(text) is not None)
 
     def names_self(self, text: str) -> bool:
-        """One of the agent's names as a whole word ("pup", not "puppy")."""
+        """One of the agent's names as a whole word ("max", not "maxine")."""
         return self.own_name.search(text) is not None
 
     def mentions_only_others(self, content: dict, text: str) -> bool:
@@ -32,7 +32,7 @@ class Addressing:
 
     def opens_with_other(self, text: str) -> str | None:
         """The other member a message opens with, unless the agent is among the opening names.
-        "test1: ..." and "@Yeti what about pup?" give the name; "test1 and pup, ..." gives None."""
+        "otto: ..." and "@Alice what about max?" give the name; "otto and max, ..." gives None."""
         opening, position = [], 0
         while (found := self.one_opening_name.match(text, position)) and found.end() > position:
             opening.append(found.group(1))
