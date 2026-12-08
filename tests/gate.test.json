@@ -1,0 +1,47 @@
+{
+  "self_id": "@pup:home.test",
+  "self_names": [
+    "pup"
+  ],
+  "rooms": [
+    "!gated:home.test"
+  ],
+  "humans": [
+    "@sean:home.test",
+    "@vaughn:far.test"
+  ],
+  "bots": [
+    "@b2emo:far.test"
+  ],
+  "other_member_names": [
+    "test1",
+    "B2EMO",
+    "Yeti",
+    "Vaughn",
+    "puppy",
+    "Sean"
+  ],
+  "bot_rounds_cap": 3,
+  "held_max_messages": 30,
+  "held_max_chars": 6000,
+  "classifier_key_env": "OPENROUTER_API_KEY",
+  "classifier_timeout_seconds": 8,
+  "classifier_max_tokens": 200,
+  "classifiers": [
+    {
+      "kind": "chat",
+      "model": "chat-model",
+      "url": "https://us.openrouter.ai/api/v1/chat/completions"
+    },
+    {
+      "kind": "decisions",
+      "model": "decision-model",
+      "url": "https://us.openrouter.ai/api/alpha/decisions"
+    }
+  ],
+  "classifier_provider": {
+    "zdr": true,
+    "data_collection": "deny",
+    "sort": "price"
+  }
+}

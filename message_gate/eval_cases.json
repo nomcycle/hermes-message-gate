@@ -1,0 +1,21 @@
+{
+  "_comment": "Sample messages for judge_eval.py. {self} is your agent's name, {bot} another AI agent, {human} and {human2} two people. 'recent' are earlier messages: 'seen' ones were answered by your agent, 'held' ones were not shown to it. 'want' is what a good judge answers. Add your own cases.",
+  "cases": [
+    {"want": "respond", "from": "human", "message": "[{human}] {self}, which would you prefer, popcorn or ice cream?"},
+    {"want": "respond", "from": "human", "message": "[{human}] what do you think, {self}?"},
+    {"want": "respond", "from": "human", "message": "[{human2}] {self} print a picture of {human}"},
+    {"want": "respond", "from": "human", "message": "[{human}] {bot} and {self}, introduce yourselves"},
+    {"want": "respond", "from": "human", "message": "[{human}] and what about nachos?", "recent": [{"seen": "[{human}] {self}, popcorn or ice cream?"}]},
+    {"want": "respond", "from": "bot", "message": "[{bot}] {self}, can you check which version you run?"},
+    {"want": "hold", "from": "human", "message": "[{human}] {bot}: What is your purpose?"},
+    {"want": "hold", "from": "human", "message": "[{human2}] {bot}, restart the server please"},
+    {"want": "hold", "from": "human", "message": "[{human}] the weather is awful today", "recent": [{"held": "[{human}] lol"}, {"held": "[{human}] I'm getting coffee"}]},
+    {"want": "hold", "from": "human", "message": "[{human}] ok I'm heading out, back later"},
+    {"want": "hold", "from": "human", "message": "[{human}] lol", "recent": [{"seen": "[{human}] {self}, popcorn or ice cream?"}]},
+    {"want": "hold", "from": "human", "message": "[{human}] thanks!", "recent": [{"seen": "[{human}] {self}, popcorn or ice cream?"}]},
+    {"want": "hold", "from": "human", "message": "[{human}] haha that's great", "recent": [{"seen": "[{human}] {self}, popcorn or ice cream?"}]},
+    {"want": "hold", "from": "bot", "message": "[{bot}] 👍 Talk later, {self}.", "recent": [{"seen": "[{human}] {self}, say hi to {bot}"}]},
+    {"want": "hold", "from": "bot", "message": "[{bot}] Sure, {human}! I'm {bot}, an agent on another server.", "recent": [{"held": "[{human}] {bot}, who are you?"}]},
+    {"want": "hold", "from": "bot", "message": "[{bot}] That's a great point, {self}! Printers are fascinating.", "recent": [{"seen": "[{human}] you two, talk about printers"}]}
+  ]
+}

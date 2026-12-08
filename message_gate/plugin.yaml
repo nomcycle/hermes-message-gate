@@ -1,0 +1,6 @@
+name: message-gate
+version: 0.10.0
+description: "For chosen Matrix rooms: decides per incoming message whether the agent sees it now or it is held back and handed over later as context. Hard cap on bot-to-bot rounds; a small model judges unmentioned messages."
+author: "Sean Connor"
+provides_hooks:
+  - pre_gateway_dispatch

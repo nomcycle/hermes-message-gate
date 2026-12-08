@@ -1,0 +1,43 @@
+{
+  "self_id": "@myagent:example.org",
+  "self_names": [
+    "myagent"
+  ],
+  "rooms": [
+    "!roomid:example.org"
+  ],
+  "humans": [
+    "@alice:example.org",
+    "@bob:other.example"
+  ],
+  "bots": [
+    "@otheragent:other.example"
+  ],
+  "other_member_names": [
+    "otheragent",
+    "Alice",
+    "Bob"
+  ],
+  "bot_rounds_cap": 3,
+  "held_max_messages": 30,
+  "held_max_chars": 6000,
+  "classifier_key_env": "OPENROUTER_API_KEY",
+  "classifier_timeout_seconds": 8,
+  "classifier_max_tokens": 200,
+  "classifiers": [
+    {
+      "kind": "chat",
+      "model": "mistralai/mistral-small-24b-instruct-2501",
+      "url": "https://openrouter.ai/api/v1/chat/completions"
+    },
+    {
+      "kind": "chat",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "url": "https://openrouter.ai/api/v1/chat/completions"
+    }
+  ],
+  "classifier_provider": {
+    "data_collection": "deny",
+    "sort": "price"
+  }
+}
